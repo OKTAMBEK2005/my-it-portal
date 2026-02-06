@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarvinoz | Elite IT Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-soft sticky-top blur-effect border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand fw-extrabold fs-3" href="#">SARVINOZ<span class="text-primary">.DEV</span></a>
+            <div class="search-box d-none d-lg-flex border border-secondary rounded-pill px-3 py-1 bg-dark">
+                <i class="fas fa-search text-secondary mt-2 me-2"></i>
+                <input type="text" id="searchInput" class="bg-transparent border-0 text-white outline-none" placeholder="Til yoki texnologiya..." style="outline: none;">
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-wrap d-flex align-items-center">
+        <div class="container text-center position-relative">
+            <div class="animate-float mb-4">
+                <i class="fas fa-rocket fa-3x text-primary opacity-75"></i>
+            </div>
+            <h1 class="display-1 fw-extrabold text-white">Kelajak <span class="text-gradient">Texnologiyalari</span></h1>
+            <p class="fs-5 text-light-50 mx-auto mt-3" style="max-width: 800px;">Dasturlash olamining eng kuchli vositalari haqida mukammal tahlil va real statistikalar.</p>
+            
+            <div class="filter-container mt-5 p-2 bg-dark-soft rounded-pill d-inline-flex gap-1 border border-secondary shadow-lg flex-wrap justify-content-center">
+                <button class="btn btn-filter active" onclick="filterLangs('all', this)">Barchasi</button>
+                <button class="btn btn-filter" onclick="filterLangs('Backend', this)">Backend</button>
+                <button class="btn btn-filter" onclick="filterLangs('Web', this)">Frontend</button>
+                <button class="btn btn-filter" onclick="filterLangs('System', this)">System</button>
+                <button class="btn btn-filter" onclick="filterLangs('Mobile', this)">Mobile</button>
+                <button class="btn btn-filter" onclick="filterLangs('Data', this)">AI & Data</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4" id="language-container">
+                </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="langModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content glass-card border-0">
+                <div class="modal-body p-0 overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-lg-5 d-none d-lg-block overflow-hidden">
+                            <img src="" id="modalImg" class="h-100 w-100 object-fit-cover" style="min-height: 600px;">
+                        </div>
+                        <div class="col-lg-7 p-4 p-md-5 bg-dark-soft text-white position-relative">
+                            <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-4" data-bs-dismiss="modal"></button>
+                            
+                            <h2 id="modalTitle" class="display-4 fw-bold mb-2 text-gradient"></h2>
+                            <div id="modalBadges" class="mb-4 d-flex flex-wrap gap-2"></div>
+                            
+                            <p id="modalDesc" class="fs-5 text-light-50 mb-4"></p>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-6 col-md-4">
+                                    <div class="p-3 bg-dark rounded-4 border border-secondary text-center">
+                                        <small class="text-secondary d-block">O'rtacha oylik</small>
+                                        <span class="fw-bold text-success fs-5" id="salaryStat"></span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <div class="p-3 bg-dark rounded-4 border border-secondary text-center">
+                                        <small class="text-secondary d-block">O'rganish (0-100%)</small>
+                                        <div class="progress mt-2 bg-secondary" style="height: 10px;">
+                                            <div id="difficultyBar" class="progress-bar bg-primary" role="progressbar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="p-3 bg-dark rounded-4 border border-secondary text-center">
+                                        <small class="text-secondary d-block">Talabgorlik</small>
+                                        <span class="fw-bold text-warning" id="demandStat"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h5 class="text-primary"><i class="fas fa-check-circle me-2"></i>Asosiy xususiyatlar:</h5>
+                                <ul id="prosList" class="text-light-50 small row row-cols-2 mt-2"></ul>
+                            </div>
+
+                            <div class="code-wrapper">
+                                <div class="code-header d-flex justify-content-between px-3 py-2 bg-dark rounded-top border border-secondary border-bottom-0">
+                                    <span class="small text-secondary fw-bold">NAMUNA KOD</span>
+                                    <button class="btn btn-sm btn-link text-primary p-0 text-decoration-none" onclick="copyToClipboard()"><i class="far fa-copy"></i> Nusxa</button>
+                                </div>
+                                <pre><code id="modalCode" class="language-javascript"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
